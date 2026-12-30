@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoEra Medicare Herbals</title>
+<meta name="description" content="Herbal powders and herbal shampoo with conditioner from NanoEra Medicare Herbals.">
+<style>
+:root{--g:#0f4d1c;--gold:#c9a227;--bg:#fbfdf0;--card:#fff;--ink:#17301b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1a0f;--card:#152a19;--ink:#e8f3e3;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+nav,footer{background:var(--g);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:16px}nav b{margin-right:auto}a{color:inherit}
+section{max-width:1040px;margin:auto;padding:36px 20px}h1,h2{font-family:Georgia,serif;line-height:1.2}
+.hero{text-align:center}.hero img{max-width:min(380px,100%);border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #8ab58a55;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;height:160px;object-fit:contain}.card span{flex:1;font-weight:600}
+button,.btn,input{font:inherit;border-radius:999px;border:1px solid var(--gold);padding:8px 16px}
+button,.btn{background:var(--g);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}button[aria-pressed=true]{background:var(--gold);color:#112}
+input{width:100%;max-width:360px;margin-bottom:16px}
+.shampoo{display:flex;flex-wrap:wrap;gap:28px;align-items:center}.shampoo img{width:220px;max-width:100%;border-radius:14px}
+</style></head><body>
+<nav><b>NanoEra Medicare Herbals</b><a href="#products">Products</a><a href="#shampoo">Shampoo</a><a href="#why">Why us</a><a href="#contact">Enquire</a></nav>
+<section class="hero"><img src="images/logo.jpg" alt="NanoEra Medicare Herbals logo"><h1>Pure • Natural • Holistic</h1><p>Harness the goodness of nature for a healthier and more beautiful life.</p><a class="btn" href="#products">See our products</a></section>
+<section id="products"><h2>Our herbal powders</h2><input id="q" type="search" placeholder="Search products" aria-label="Search products"><div class="grid" id="grid"></div></section>
+<section id="shampoo"><h2>Herbal Shampoo with Conditioner</h2><div class="shampoo"><img src="images/shampoo.jpg" alt="Herbal shampoo bottles, 250 ml and 500 ml"><div><p><em>Nourish • Strengthen • Shine</em></p><ul><li>With Amla, Reetha, Shikakai and Bhringraj</li><li>Cleanses gently</li><li>Promotes healthy hair</li></ul><p>Available in 250 ml and 500 ml.</p><button data-p="Herbal Shampoo with Conditioner" aria-pressed="false">Add to enquiry</button></div></div></section>
+<section id="why"><h2>Why choose us</h2><ul><li>Premium quality herbal products</li><li>Inspired by Ayurveda and traditional knowledge</li><li>Scientifically enriched</li><li>Gentle and safe</li><li>For a healthier and happier life</li></ul><p><strong>Our promise:</strong> bringing nature and traditional knowledge into everyday wellness.</p></section>
+<section id="contact"><h2>Send an enquiry</h2><p id="sel">Add products above, then send your enquiry by email.</p><a class="btn" id="mail" href="mailto:info@nanoeramedicare.com">Email us</a><p><small>Product information is not medical advice. Ask a doctor before using herbal products if you are pregnant, breastfeeding, ill or taking medicines.</small></p></section>
+<footer><span>www.nanoeramedicare.com</span><span>info@nanoeramedicare.com</span><span>Choose Natural… Choose NanoEra</span></footer>
+<script>
+const P=["Amla","Turmeric","Tulsi","Ashwagandha","Shatavari","Brahmi","Jamun","Orange Peel","Lemon Peel","Bhringraj","Jasud (Hibiscus) Flower","Amla-Aritha-Shikakai Mix","Babool (Phali/Seed)","Beetroot","Multani Mitti with Gulab Patti","Aritha","Shikakai","Chandan (Sandalwood)"].map((n,i)=>[n.startsWith("Multani")?n:n+" Powder",i+1]);
+const grid=document.getElementById("grid"),picked=new Set();
+grid.innerHTML=P.map(([n,i])=>`<div class="card"><img src="images/p${i}.jpg" alt="${n}" loading="lazy"><span>${n}</span><button data-p="${n}" aria-pressed="false">Add to enquiry</button></div>`).join("");
+document.getElementById("q").oninput=e=>[...grid.children].forEach(c=>c.style.display=c.textContent.toLowerCase().includes(e.target.value.toLowerCase())?"":"none");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const n=b.dataset.p,on=!picked.has(n);on?picked.add(n):picked.delete(n);b.setAttribute("aria-pressed",on);b.textContent=on?"Added ✓":"Add to enquiry";
+document.getElementById("sel").textContent=picked.size?"Selected: "+[...picked].join(", "):"Add products above, then send your enquiry by email.";
+document.getElementById("mail").href="mailto:info@nanoeramedicare.com?subject="+encodeURIComponent("Product enquiry")+"&body="+encodeURIComponent("I am interested in:\n"+[...picked].join("\n"))});
+</script></body></html>
